@@ -1,3 +1,8 @@
+### 14.02.2026
+- updated for TYPO3 13.4
+- release of 2.0.0
+
+
 ### 21.03.2024
 - fixed problem with PHP 8.2 and dynamic properties
 - release of 1.0.1

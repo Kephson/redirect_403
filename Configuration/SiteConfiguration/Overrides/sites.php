@@ -7,32 +7,16 @@ $GLOBALS['SiteConfiguration']['site_errorhandling']['columns'] += [
         'label' => 'Page id with information about protection',
         'description' => 'Select a page with information why the users has no access here',
         'config' => [
-            'type' => 'input',
-            'eval' => '',
-            'renderType' => 'inputLink',
-            'fieldControl' => [
-                'linkPopup' => [
-                    'options' => [
-                        'blindLinkOptions' => 'file,telephone,mail,spec,folder,external',
-                    ]
-                ],
-            ],
+            'type' => 'link',
+            'allowedTypes' => ['page', 'url', 'record'],
         ],
     ],
     'loginPageLink' => [
         'label' => 'Page id of login page',
         'description' => 'Select a page where to find the login module',
         'config' => [
-            'type' => 'input',
-            'eval' => '',
-            'renderType' => 'inputLink',
-            'fieldControl' => [
-                'linkPopup' => [
-                    'options' => [
-                        'blindLinkOptions' => 'file,telephone,mail,spec,folder,external',
-                    ]
-                ],
-            ],
+            'type' => 'link',
+            'allowedTypes' => ['page', 'url', 'record'],
         ],
     ],
 ];
