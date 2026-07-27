@@ -2,6 +2,7 @@
 
 namespace EHAERER\Redirect403\Error;
 
+use InvalidArgumentException;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Context\Context;
@@ -28,27 +29,27 @@ final class ErrorHandler implements PageErrorHandlerInterface
     /**
      * @var int
      */
-    protected $statusCode = 0;
+    protected int $statusCode = 0;
 
     /**
      * @var string Page id of information page about access
      */
-    protected $uriProtectedInfo = '';
+    protected string $uriProtectedInfo = '';
 
     /**
      * @var string Page id of login page
      */
-    protected $uriLogin = '';
+    protected string $uriLogin = '';
 
     /**
      * @var int Page uid
      */
-    protected $pageUid = 0;
+    protected int $pageUid = 0;
 
     /**
      * @var array
      */
-    protected $errorHandlerConfiguration;
+    protected array $errorHandlerConfiguration;
 
     public function __construct(int $statusCode, array $configuration)
     {
@@ -99,11 +100,11 @@ final class ErrorHandler implements PageErrorHandlerInterface
     {
         if (isset($siteConfig['errorHandling'])) {
             foreach ($siteConfig['errorHandling'] as $errorHandler) {
-                if (isset($errorHandler['protectedInfoLink']) && !empty($errorHandler['protectedInfoLink'])) {
+                if (!empty($errorHandler['protectedInfoLink'])) {
                     $protectedInfoLink = $errorHandler['protectedInfoLink'];
                     $this->uriProtectedInfo = $this->resolveUrl($request, $protectedInfoLink);
                 }
-                if (isset($errorHandler['loginPageLink']) && !empty($errorHandler['loginPageLink'])) {
+                if (!empty($errorHandler['loginPageLink'])) {
                     $loginPageLink = $errorHandler['loginPageLink'];
                     $this->uriLogin = $this->resolveUrl($request, $loginPageLink);
                 }
@@ -118,14 +119,14 @@ final class ErrorHandler implements PageErrorHandlerInterface
      * @param ServerRequestInterface $request
      * @param string $typoLinkUrl
      * @return string
-     * @throws SiteNotFoundException
+     * @throws SiteNotFoundException|InvalidRouteArgumentsException
      */
     protected function resolveUrl(ServerRequestInterface $request, string $typoLinkUrl): string
     {
         $linkService = GeneralUtility::makeInstance(LinkService::class);
         $urlParams = $linkService->resolve($typoLinkUrl);
         if ($urlParams['type'] !== 'page' && $urlParams['type'] !== 'url') {
-            throw new \InvalidArgumentException('PageContentErrorHandler can only handle TYPO3 urls of types "page" or "url"', 1660127039);
+            throw new InvalidArgumentException('PageContentErrorHandler can only handle TYPO3 urls of types "page" or "url"', 1660127039);
         }
         if ($urlParams['type'] === 'url') {
             return $urlParams['url'];
@@ -145,7 +146,7 @@ final class ErrorHandler implements PageErrorHandlerInterface
         if ($requestLanguage instanceof SiteLanguage && $requestLanguage->isEnabled()) {
             try {
                 $language = $site->getLanguageById($requestLanguage->getLanguageId());
-            } catch (\InvalidArgumentException $e) {
+            } catch (InvalidArgumentException $e) {
                 $language = $site->getDefaultLanguage();
             }
         } else {

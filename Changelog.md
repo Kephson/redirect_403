@@ -1,3 +1,8 @@
+### 27.07.2026
+- updated for TYPO3 14.3
+- release of 3.0.0
+
+
 ### 14.02.2026
 - updated for TYPO3 13.4
 - release of 2.0.0

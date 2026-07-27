@@ -18,13 +18,13 @@
 	"homepage": "https://ephra.im",
 	"require": {
 		"php": "^8.2",
-		"typo3/cms-core": "^13.4.20",
-		"typo3/cms-felogin": "^13.4.20",
-		"typo3/cms-frontend": "^13.4.20"
+		"typo3/cms-core": "^14.3",
+		"typo3/cms-felogin": "^14.3",
+		"typo3/cms-frontend": "^14.3"
 	},
 	"require-dev": {
 		"a9f/typo3-fractor": "^0.5.0",
-		"ergebnis/composer-normalize": "^2.50",
+		"ergebnis/composer-normalize": "^2.52",
 		"roave/security-advisories": "dev-master",
 		"ssch/typo3-rector": "^3.5",
 		"typo3/coding-standards": "^0.8",
@@ -48,8 +48,12 @@
 	},
 	"extra": {
 		"typo3/cms": {
+			"Package": {
+				"providesPackages": {}
+			},
 			"cms-package-dir": "{$vendor-dir}/typo3/cms",
 			"extension-key": "redirect_403",
+			"version": "3.0.0",
 			"web-dir": ".Build/web"
 		}
 	},
